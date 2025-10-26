@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>API Call Example (async/await)</title>
+</head>
+<body>
+    <h2>Call .NET Web API</h2>
+    <button id="btn">Get Message</button>
+    <p id="result"></p>
+    <ul class="emps"></ul>
+
+    <script> // allow useStaticFiles() in program.cs
+        document.getElementById("btn").addEventListener("click", async () => {
+            const resultElement = document.querySelector(".emps");
+            resultElement.textContent = "Loading...";
+
+            try {
+                const response = await fetch("http://localhost:5186/api/Department/1");
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                console.log(data);
+
+                resultElement.textContent = "";
+                data.empNames.forEach(emp => {
+                    resultElement.innerHTML += `<li>${emp.name}</li>`
+                })
+
+            } catch (error) {
+                resultElement.textContent = "Error: " + error.message;
+                console.error("Fetch error:", error);
+            }
+        });
+    </script>
+</body>
+</html>
