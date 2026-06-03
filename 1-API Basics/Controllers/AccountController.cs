@@ -14,6 +14,9 @@ namespace _1_API_Basics.Controllers
     [ApiController]
     public class AccountController : ControllerBase
     {
+        // packages to install 
+        // Microsoft.AspNetCore.Authentication.JwtBearer
+
         UserManager<IdentityUser> userManager;
         IConfiguration configuration; // to use appsettings.json
         public AccountController(UserManager<IdentityUser> _userManager, IConfiguration _configuration)
@@ -48,10 +51,13 @@ namespace _1_API_Basics.Controllers
                     bool passwordMatched = await userManager.CheckPasswordAsync(user, myDto.Password);
                     if (passwordMatched) // valid user
                     {
+                        #region claims
+
                         // Token Claims
                         List<Claim> myClaims = new List<Claim>();
                         myClaims.Add(new Claim(ClaimTypes.Name, user.UserName));
                         myClaims.Add(new Claim(ClaimTypes.NameIdentifier, user.Id));
+                        //myClaims.Add(new Claim(ClaimTypes.MobilePhone, "01093247acl117902123"));
                         myClaims.Add(new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())); // id for the token
 
                         // adding roles to claims
@@ -61,26 +67,73 @@ namespace _1_API_Basics.Controllers
                             myClaims.Add(new Claim(ClaimTypes.Role, role));
                         }
 
-                        // creating secret key
-                        var secretKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["JWT:Secret"]));
+                        #endregion
+
+                        // creating secret key + signing credentials
+                        var secretKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["JWT:Secret"])); // takes the key (from appsetting.json) as array of bytes (encoding)
 
                         // creating token signature (secret key + algorithm)
                         SigningCredentials credentials = new SigningCredentials(secretKey, SecurityAlgorithms.HmacSha256);
 
                         // creating token
                         JwtSecurityToken myToken = new JwtSecurityToken(
-                            issuer: configuration["JWT:Issuer"],   // provider url (web api) 
-                            audience: configuration["JWT:Audience"], // consumer url (angular)
+
+                            // Payload ==> claims, expire date
                             claims: myClaims,
-                            expires: DateTime.Now.AddHours(1),
-                            signingCredentials: credentials
+                            expires: DateTime.Now.AddHours(1), // .AddDays(1)
+
+                            // Signature ==> secret code "hashing"
+                            signingCredentials: credentials,
+
+                            issuer: configuration["JWT:Issuer"],   // provider url (web api) (from appsetting.json)
+                            audience: configuration["JWT:Audience"] // consumer url (angular) 
                         );
 
                         return Ok(new
                         {
                             token = new JwtSecurityTokenHandler().WriteToken(myToken),
-                            expiration = myToken.ValidTo // (1 hour is our case
+                            expiration = myToken.ValidTo // (1 hour in our case)
                         });
+                    }
+                    //return Unauthorized();
+                }
+                return Unauthorized();
+            }
+            return Unauthorized();
+        }
+        [HttpPost("login")] ////    /api/account/login
+        public async Task<IActionResult> LoginShothand(LoginDto myDto)
+        {
+            if (ModelState.IsValid)
+            {
+                var user = await userManager.FindByNameAsync(myDto.UserName);
+                if (user != null) // UserName exists
+                {
+                    bool passwordMatched = await userManager.CheckPasswordAsync(user, myDto.Password);
+                    if (passwordMatched) // valid user
+                    {
+                        // Claims
+                        List<Claim> myClaims = new List<Claim>();
+                        myClaims.Add(new Claim(ClaimTypes.Name, user.UserName));
+                        myClaims.Add(new Claim(ClaimTypes.MobilePhone, "01093247acl117902123"));
+
+                        // creating secret key + signing credentials
+                        var secretKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["JWT:Secret"])); // takes the key (from appsetting.json) as array of bytes (encoding)
+
+                        // creating token signature (secret key + algorithm)
+                        SigningCredentials credentials = new SigningCredentials(secretKey, SecurityAlgorithms.HmacSha256);
+
+                        // creating token
+                        JwtSecurityToken myToken = new JwtSecurityToken(
+                            // Payload ==> claims, expire date
+                            claims: myClaims,
+                            expires: DateTime.Now.AddHours(1), // .AddDays(1)
+                            // Signature ==> secret code "hashing"
+                            signingCredentials: credentials
+                        );
+
+                        var tokenObject = new JwtSecurityTokenHandler().WriteToken(myToken);
+                        return Ok(tokenObject);
                     }
                     //return Unauthorized();
                 }

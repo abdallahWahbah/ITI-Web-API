@@ -31,6 +31,7 @@ namespace _1_API_Basics
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("con1"));
             });
+
             // Adding Cors // so as to be able to use the api routes outside the application (like angular)
             // >>> allowing it below 
             builder.Services.AddCors(corsOptions =>
@@ -40,12 +41,13 @@ namespace _1_API_Basics
                     corsOptionsBuilder.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
                 });
             });
+
             // allow DI for UserManager, RoleManager
             builder.Services.AddIdentity<IdentityUser, IdentityRole>()
                 .AddEntityFrameworkStores<ITIDbContext>();
 
 
-            // [Authorize] in the controller            // check JWT token (dafault is cookie not JWT)
+            // [Authorize] in the DepartmentController            // check JWT token (dafault is cookie not JWT)
             builder.Services.AddAuthentication(options =>
             {
                 options.DefaultAuthenticateScheme   = JwtBearerDefaults.AuthenticationScheme;
@@ -64,6 +66,9 @@ namespace _1_API_Basics
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["JWT:Secret"]))
                 };
             });
+
+
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

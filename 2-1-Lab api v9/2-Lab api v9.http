@@ -1,0 +1,6 @@
+@_2_Lab_api_v9_HostAddress = http://localhost:5295
+
+GET {{_2_Lab_api_v9_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

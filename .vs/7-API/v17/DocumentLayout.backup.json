@@ -1,24 +1,7 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\abdow\\OneDrive\\Desktop\\projects\\7-API\\",
-  "Documents": [
-    {
-      "AbsoluteMoniker": "D:0:0:{0C950B85-D7D2-46C8-B214-677E63F59C0F}|1-API Basics\\1-API Basics.csproj|c:\\users\\abdow\\onedrive\\desktop\\projects\\7-api\\1-api basics\\controllers\\departmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C950B85-D7D2-46C8-B214-677E63F59C0F}|1-API Basics\\1-API Basics.csproj|solutionrelative:1-api basics\\controllers\\departmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C950B85-D7D2-46C8-B214-677E63F59C0F}|1-API Basics\\1-API Basics.csproj|c:\\users\\abdow\\onedrive\\desktop\\projects\\7-api\\1-api basics\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C950B85-D7D2-46C8-B214-677E63F59C0F}|1-API Basics\\1-API Basics.csproj|solutionrelative:1-api basics\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C950B85-D7D2-46C8-B214-677E63F59C0F}|1-API Basics\\1-API Basics.csproj|c:\\users\\abdow\\onedrive\\desktop\\projects\\7-api\\1-api basics\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{0C950B85-D7D2-46C8-B214-677E63F59C0F}|1-API Basics\\1-API Basics.csproj|solutionrelative:1-api basics\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{0C950B85-D7D2-46C8-B214-677E63F59C0F}|1-API Basics\\1-API Basics.csproj|c:\\users\\abdow\\onedrive\\desktop\\projects\\7-api\\1-api basics\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{0C950B85-D7D2-46C8-B214-677E63F59C0F}|1-API Basics\\1-API Basics.csproj|solutionrelative:1-api basics\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    }
-  ],
+  "Documents": [],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -26,63 +9,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": -1,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "DepartmentController.cs",
-              "DocumentMoniker": "C:\\Users\\abdow\\OneDrive\\Desktop\\projects\\7-API\\1-API Basics\\Controllers\\DepartmentController.cs",
-              "RelativeDocumentMoniker": "1-API Basics\\Controllers\\DepartmentController.cs",
-              "ToolTip": "C:\\Users\\abdow\\OneDrive\\Desktop\\projects\\7-API\\1-API Basics\\Controllers\\DepartmentController.cs",
-              "RelativeToolTip": "1-API Basics\\Controllers\\DepartmentController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-26T10:53:34.225Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\abdow\\OneDrive\\Desktop\\projects\\7-API\\1-API Basics\\Program.cs",
-              "RelativeDocumentMoniker": "1-API Basics\\Program.cs",
-              "ToolTip": "C:\\Users\\abdow\\OneDrive\\Desktop\\projects\\7-API\\1-API Basics\\Program.cs",
-              "RelativeToolTip": "1-API Basics\\Program.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAgwDwAAABPAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-26T10:33:27.441Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\abdow\\OneDrive\\Desktop\\projects\\7-API\\1-API Basics\\appsettings.json",
-              "RelativeDocumentMoniker": "1-API Basics\\appsettings.json",
-              "ToolTip": "C:\\Users\\abdow\\OneDrive\\Desktop\\projects\\7-API\\1-API Basics\\appsettings.json",
-              "RelativeToolTip": "1-API Basics\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-10-26T10:14:58.952Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "AccountController.cs",
-              "DocumentMoniker": "C:\\Users\\abdow\\OneDrive\\Desktop\\projects\\7-API\\1-API Basics\\Controllers\\AccountController.cs",
-              "RelativeDocumentMoniker": "1-API Basics\\Controllers\\AccountController.cs",
-              "ToolTip": "C:\\Users\\abdow\\OneDrive\\Desktop\\projects\\7-API\\1-API Basics\\Controllers\\AccountController.cs",
-              "RelativeToolTip": "1-API Basics\\Controllers\\AccountController.cs",
-              "ViewState": "AgIAADsAAAAAAAAAAAAgwEAAAAB2AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-25T11:10:46.361Z",
-              "EditorCaption": ""
             }
           ]
         },
@@ -93,6 +24,10 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{004be353-6879-467c-9d1e-9ac23cdf6d49}"
             }
           ]
         }
